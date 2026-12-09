@@ -1,5 +1,7 @@
 # SIGNAL
 
+![SIGNAL: the 1925 broadcast. A small radio jumps between buildings while glowing signals float above.](screenshot.jpg)
+
 A small 2D platformer about vintage radios. You play a radio that hops across six
 decades of the 20th century: 1925, 1940, 1955, 1969, 1977 and 1985. Each decade
 has its own colours, scenery and music. All art and sound are made in the browser,
