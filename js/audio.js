@@ -250,8 +250,9 @@ const Sound = (() => {
   }
 
   /* --- music --------------------------------------------------
-     A bar is sixteen steps. The chord changes once a bar and the pad holds
-     it, so the tune sits on harmony instead of on one thin line.
+     A bar is sixteen steps. Each decade has two four-bar sections, so the
+     form runs eight bars (A A A A B B B B) before it repeats. The chord
+     changes once a bar and the pad holds it.
      ------------------------------------------------------------ */
   function osc(type, freq, detune) {
     const o = actx.createOscillator();
@@ -375,14 +376,18 @@ const Sound = (() => {
     const m = cfg;
     if (!m) return;
     const BAR = 16;
+    const bar = Math.floor(s / BAR);
+    const secs = m.sections;
+    /* eight-bar form: four bars of the first section, four of the second */
+    const sec = secs[Math.floor(bar / 4) % secs.length];
+    const chord = sec.chords[bar % 4];
     const pos = s % BAR;
-    const chord = m.chords[Math.floor(s / BAR) % m.chords.length];
     const stepDur = 60 / m.bpm / 4;
     const jitter = (Math.random() - 0.5) * 0.012;
 
     if (pos === 0) pad(chord, at, stepDur * BAR * 1.04);
 
-    const mel = m.melody;
+    const mel = sec.melody;
     const deg = mel[s % mel.length];
     if (deg >= 0) {
       const len = m.scale.length;
@@ -403,6 +408,8 @@ const Sound = (() => {
       if (pos === 0) kickAt(at, 0.34);
       if (pos === 8) noiseAt(at, 0.14, 0.042, 1900, 0.8);
       if (m.hats && pos % 2 === 1) noiseAt(at + jitter, 0.045, 0.024 * (0.7 + Math.random() * 0.6), 8200, 1.6);
+      /* a small fill closes the eight-bar form */
+      if (bar % 8 === 7 && pos >= 8 && pos % 2 === 0) noiseAt(at + jitter, 0.06, 0.018, 5200, 1.2);
     }
   }
 
