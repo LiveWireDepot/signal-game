@@ -15,6 +15,8 @@ const Sound = (() => {
   let muted = false;
   let voiceOn = true;
   let musicFilter = null;
+  let duckGain = null;
+  let duckTimer = null;
 
   let cfg = null;
   let step = 0;
@@ -55,14 +57,39 @@ const Sound = (() => {
     musicFilter.type = 'lowpass';
     musicFilter.frequency.value = 18000;
     musicFilter.Q.value = 0.6;
+    duckGain = actx.createGain();
+    duckGain.gain.value = 1;
     musicBus.connect(musicFilter);
-    musicFilter.connect(master);
+    musicFilter.connect(duckGain);
+    duckGain.connect(master);
 
-    // slow tape wow on the music bus
+    // a small room, so the band is not glued to the speaker cone
+    const revLen = Math.floor(actx.sampleRate * 1.4);
+    const revBuf = actx.createBuffer(2, revLen, actx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = revBuf.getChannelData(ch);
+      for (let i = 0; i < revLen; i++) {
+        const k = i / revLen;
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - k, 2.8);
+      }
+    }
+    const conv = actx.createConvolver();
+    conv.buffer = revBuf;
+    const revLp = actx.createBiquadFilter();
+    revLp.type = 'lowpass';
+    revLp.frequency.value = 2600;
+    const revOut = actx.createGain();
+    revOut.gain.value = 0.2;
+    musicFilter.connect(conv);
+    conv.connect(revLp);
+    revLp.connect(revOut);
+    revOut.connect(duckGain);
+
+    // slow tape wow on the music bus, small enough to feel like tape
     const wow = actx.createOscillator();
     const wowGain = actx.createGain();
     wow.frequency.value = 0.34;
-    wowGain.gain.value = 0.07;
+    wowGain.gain.value = 0.03;
     wow.connect(wowGain);
     wowGain.connect(musicBus.gain);
     wow.start();
@@ -84,10 +111,10 @@ const Sound = (() => {
     src.loop = true;
     const f = actx.createBiquadFilter();
     f.type = 'bandpass';
-    f.frequency.value = 2400;
+    f.frequency.value = 1900;
     f.Q.value = 0.5;
     const g = actx.createGain();
-    g.gain.value = 0.02;
+    g.gain.value = 0.013;
     src.connect(f);
     f.connect(g);
     g.connect(master);
@@ -146,16 +173,16 @@ const Sound = (() => {
     s.stop(at + dur + 0.02);
   }
 
-  function kickAt(at) {
+  function kickAt(at, vol) {
     if (!actx) return;
     const o = actx.createOscillator();
     const g = actx.createGain();
     o.type = 'sine';
-    o.frequency.setValueAtTime(130, at);
-    o.frequency.exponentialRampToValueAtTime(42, at + 0.16);
+    o.frequency.setValueAtTime(120, at);
+    o.frequency.exponentialRampToValueAtTime(46, at + 0.14);
     g.gain.setValueAtTime(0.001, at);
-    g.gain.exponentialRampToValueAtTime(0.5, at + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.24);
+    g.gain.exponentialRampToValueAtTime(vol || 0.36, at + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.22);
     o.connect(g);
     g.connect(musicBus);
     o.start(at);
@@ -222,7 +249,118 @@ const Sound = (() => {
     }
   }
 
-  /* --- music -------------------------------------------------- */
+  /* --- music --------------------------------------------------
+     A bar is sixteen steps. The chord changes once a bar and the pad holds
+     it, so the tune sits on harmony instead of on one thin line.
+     ------------------------------------------------------------ */
+  function osc(type, freq, detune) {
+    const o = actx.createOscillator();
+    o.type = type;
+    o.frequency.value = freq;
+    if (detune) o.detune.value = detune;
+    return o;
+  }
+
+  function pan(v) {
+    if (!actx.createStereoPanner) return null;
+    const p = actx.createStereoPanner();
+    p.pan.value = v;
+    return p;
+  }
+
+  /* sustained chord for one bar, two detuned voices per note */
+  function pad(chord, at, dur) {
+    const m = cfg;
+    const level = m.padVol || 0.08;
+    const out = actx.createGain();
+    out.gain.setValueAtTime(0.0001, at);
+    out.gain.linearRampToValueAtTime(level, at + 0.2);
+    out.gain.setValueAtTime(level, at + dur * 0.62);
+    out.gain.exponentialRampToValueAtTime(0.0006, at + dur);
+    const f = actx.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.setValueAtTime(m.cutoff * 0.55, at);
+    f.frequency.linearRampToValueAtTime(m.cutoff * 1.05, at + dur * 0.6);
+    f.Q.value = 0.6;
+    out.connect(f);
+    f.connect(musicBus);
+    chord.forEach((off, i) => {
+      const base = midiFreq(m.root - 12 + off);
+      const p = pan((i - (chord.length - 1) / 2) * 0.45);
+      const g = actx.createGain();
+      g.gain.value = 0.85 / chord.length;
+      g.connect(out);
+      [-7, 6].forEach((d) => {
+        const s = osc(m.padWave || 'triangle', base, d + (Math.random() - 0.5) * 5);
+        if (p) { s.connect(p); p.connect(g); } else s.connect(g);
+        s.start(at);
+        s.stop(at + dur + 0.06);
+      });
+    });
+  }
+
+  /* the tune: one oscillator, a soft filter and a late vibrato */
+  function lead(freq, at, dur, vol, wave) {
+    const m = cfg;
+    const o = osc(wave || m.leadWave || 'triangle', freq, (Math.random() - 0.5) * 6);
+    const f = actx.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.setValueAtTime(Math.min(5200, m.cutoff * 1.5), at);
+    f.frequency.exponentialRampToValueAtTime(Math.max(300, m.cutoff * 0.6), at + dur);
+    f.Q.value = 0.7;
+    const vib = actx.createOscillator();
+    const vibG = actx.createGain();
+    vib.frequency.value = 5.1 + Math.random() * 0.7;
+    vibG.gain.setValueAtTime(0, at);
+    vibG.gain.linearRampToValueAtTime(3.2, at + Math.min(0.45, dur * 0.6));
+    vib.connect(vibG);
+    vibG.connect(o.detune);
+    vib.start(at);
+    vib.stop(at + dur + 0.03);
+    const peak = Math.max(0.0004, vol);
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(peak, at + 0.022);
+    g.gain.setValueAtTime(peak * 0.9, at + dur * 0.5);
+    g.gain.exponentialRampToValueAtTime(0.0006, at + dur);
+    o.connect(f);
+    f.connect(g);
+    g.connect(musicBus);
+    o.start(at);
+    o.stop(at + dur + 0.04);
+  }
+
+  /* round bass: sine body with a little wood on top */
+  function bass(freq, at, dur, vol) {
+    const o = osc('sine', freq);
+    const o2 = osc('triangle', freq);
+    const g2 = actx.createGain();
+    g2.gain.value = 0.32;
+    const f = actx.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.value = 560;
+    f.Q.value = 0.7;
+    o.connect(f);
+    o2.connect(g2);
+    g2.connect(f);
+    const peak = Math.max(0.004, vol);
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(peak, at + 0.018);
+    g.gain.exponentialRampToValueAtTime(0.0006, at + dur);
+    f.connect(g);
+    g.connect(musicBus);
+    o.start(at);
+    o.stop(at + dur + 0.03);
+    o2.start(at);
+    o2.stop(at + dur + 0.03);
+  }
+
+  function duckMusic(on) {
+    if (!actx || !duckGain) return;
+    duckGain.gain.setTargetAtTime(on ? 0.34 : 1, actx.currentTime, 0.16);
+  }
+
   function startMusic(decadeIndex) {
     ensure();
     if (!actx) return;
@@ -236,21 +374,36 @@ const Sound = (() => {
   function playStep(s, at) {
     const m = cfg;
     if (!m) return;
-    const pat = m.pattern;
-    const idx = s % pat.length;
-    const p = pat[idx];
+    const BAR = 16;
+    const pos = s % BAR;
+    const chord = m.chords[Math.floor(s / BAR) % m.chords.length];
+    const stepDur = 60 / m.bpm / 4;
+    const jitter = (Math.random() - 0.5) * 0.012;
 
-    if (p >= 0) {
-      const deg = m.degrees[p % m.degrees.length];
-      const oct = 12 * Math.floor(p / m.degrees.length);
-      voice(midiFreq(m.root + deg + oct + 12), at, m.dur, m.wave, 0.2, m.cutoff);
+    if (pos === 0) pad(chord, at, stepDur * BAR * 1.04);
+
+    const mel = m.melody;
+    const deg = mel[s % mel.length];
+    if (deg >= 0) {
+      const len = m.scale.length;
+      const f = midiFreq(m.root + 12 + m.scale[deg % len] + 12 * Math.floor(deg / len));
+      const long = pos % 4 === 0;
+      const vol = (m.leadVol || 0.11) * (0.82 + Math.random() * 0.34);
+      lead(f, at + jitter, stepDur * (long ? 3.4 : 1.8) * (0.9 + Math.random() * 0.2), vol);
     }
-    if (s % 4 === 0) {
-      const b = m.bass[Math.floor(s / 4) % m.bass.length];
-      voice(midiFreq(m.root - 12 + b), at, 0.28, 'triangle', 0.22, 800);
+
+    /* bass walks the chord: root on one and two, fifth on three, root on four */
+    if (pos % 4 === 0) {
+      const beat = pos / 4;
+      const pick = beat === 2 ? chord[2] || chord[0] : chord[0];
+      bass(midiFreq(m.root - 24 + pick), at + jitter * 0.5, stepDur * 3.3, m.bassVol || 0.19);
     }
-    if (s % 8 === 0) kickAt(at);
-    if (m.hats && s % 2 === 1) noiseAt(at, 0.05, 0.05, 7000, 1.4);
+
+    if (m.drums !== false) {
+      if (pos === 0) kickAt(at, 0.34);
+      if (pos === 8) noiseAt(at, 0.14, 0.042, 1900, 0.8);
+      if (m.hats && pos % 2 === 1) noiseAt(at + jitter, 0.045, 0.024 * (0.7 + Math.random() * 0.6), 8200, 1.6);
+    }
   }
 
   function tick() {
@@ -271,6 +424,7 @@ const Sound = (() => {
     muted = !muted;
     if (master) master.gain.value = muted ? 0 : 0.8;
     if (muted && window.speechSynthesis) window.speechSynthesis.cancel();
+    if (muted) duckMusic(false);
     return muted;
   }
 
@@ -294,9 +448,22 @@ const Sound = (() => {
       S.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-US';
-      u.rate = 0.94;
-      u.pitch = pitch || 0.9;
-      u.volume = 0.9;
+      u.rate = 0.92;
+      u.pitch = pitch || 0.8;
+      u.volume = 0.95;
+      /* a low male voice reads less like a cartoon than the default voice */
+      const vs = S.getVoices ? S.getVoices() : [];
+      const pick = vs.find((v) => v.lang && v.lang.indexOf('en') === 0 &&
+        /Daniel|Alex|Fred|Ralph|David|Guy|George|Arthur|Male/i.test(v.name)) ||
+        vs.find((v) => v.lang && v.lang.indexOf('en') === 0);
+      if (pick) u.voice = pick;
+      /* step the music back while the announcer talks */
+      const back = () => duckMusic(false);
+      u.onstart = () => duckMusic(true);
+      u.onend = back;
+      u.onerror = back;
+      clearTimeout(duckTimer);
+      duckTimer = setTimeout(back, 2600 + text.length * 95);
       S.speak(u);
     } catch (e) { /* no voice on this browser */ }
   }
@@ -304,6 +471,7 @@ const Sound = (() => {
   function toggleVoice() {
     voiceOn = !voiceOn;
     if (!voiceOn && window.speechSynthesis) window.speechSynthesis.cancel();
+    if (!voiceOn) duckMusic(false);
     return voiceOn;
   }
 
