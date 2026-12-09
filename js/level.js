@@ -41,8 +41,8 @@ const DECADES = [
     year: 1925,
     station: 'THE BAKELITE HOUR',
     tag: 'JAZZ AGE',
-    id: 'This is the Bakelite Hour. Nineteen twenty-five. Jazz, and nothing but.',
-    ad: 'Bakelite radios. Warm as a kitchen, loud as a parade.',
+    id: 'Nineteen twenty-five. The Bakelite Hour.',
+    ad: 'Bakelite. Warm tone, solid case.',
     motif: 'deco',
     c: {
       skyTop: '#17100e', skyBot: '#6d3f24', sun: '#ffd39a',
@@ -52,16 +52,19 @@ const DECADES = [
       body: '#a86f3e', bodyDark: '#6a4224', chrome: '#f5dcb2',
       text: '#f7e2bb', hud: '#ffd79a'
     },
-    music: { bpm: 92, root: 57, degrees: [0, 3, 5, 7, 10], wave: 'triangle',
-      pattern: [0, 1, 2, 1, 3, 2, 1, 0, 2, 3, 4, 3, 2, 1, 0, -1],
-      bass: [0, 4, 2, 3], cutoff: 2000, dur: 0.24, swing: 0.16, hats: false }
+    music: { bpm: 92, root: 57, padWave: 'triangle', leadWave: 'triangle',
+      chords: [[0, 3, 7, 10], [5, 8, 12, 15], [7, 11, 14, 17], [0, 3, 7, 10]],
+      scale: [0, 2, 3, 5, 7, 9, 10],
+      melody: [4, -1, 3, 4, -1, 2, -1, -1, 4, -1, 6, 5, -1, 4, 3, -1,
+               6, -1, 5, 4, -1, 3, -1, 2, 0, -1, 2, 3, -1, 2, -1, -1],
+      cutoff: 2100, swing: 0.14, hats: false, leadVol: 0.13, padVol: 0.085, bassVol: 0.19 }
   },
   {
     year: 1940,
     station: 'THE WAR BROADCAST',
     tag: 'NEWSREEL',
-    id: 'You are listening to the War Broadcast. Nineteen forty. News first, then the band.',
-    ad: 'Keep your set warm. News on the hour, dance band after.',
+    id: 'Nineteen forty. The War Broadcast.',
+    ad: 'News on the hour. The band follows.',
     motif: 'searchlight',
     c: {
       skyTop: '#123038', skyBot: '#568b74', sun: '#f2fbe4',
@@ -71,16 +74,19 @@ const DECADES = [
       body: '#6b7d55', bodyDark: '#3b4630', chrome: '#e8ecd4',
       text: '#f4fbee', hud: '#c8f7b8'
     },
-    music: { bpm: 104, root: 55, degrees: [0, 2, 3, 7, 8], wave: 'square',
-      pattern: [0, 2, 2, 0, 3, 2, 0, -1, 0, 2, 2, 0, 4, 3, 2, -1],
-      bass: [0, 0, 3, 2], cutoff: 1500, dur: 0.2, swing: 0, hats: false }
+    music: { bpm: 104, root: 55, padWave: 'triangle', leadWave: 'square',
+      chords: [[0, 4, 7], [0, 4, 9], [7, 11, 14], [0, 4, 7]],
+      scale: [0, 2, 4, 5, 7, 9, 11],
+      melody: [2, 2, 3, -1, 5, -1, 4, 3, 2, -1, 0, -1, 2, 3, -1, -1,
+               4, -1, 5, 4, -1, 3, 2, -1, 3, -1, 2, 0, -1, -1, -1, -1],
+      cutoff: 1500, swing: 0, hats: false, leadVol: 0.085, padVol: 0.09, bassVol: 0.2 }
   },
   {
     year: 1955,
     station: 'THE CHROME KITCHEN',
     tag: 'ROCK & ROLL',
-    id: 'The Chrome Kitchen is on the air. Nineteen fifty-five. Turn it up.',
-    ad: 'Chrome Kitchen appliances. Shine so bright you need a second set of eyes.',
+    id: 'Nineteen fifty-five. The Chrome Kitchen.',
+    ad: 'Chrome Kitchen. Clean sound, clean lines.',
     motif: 'checker',
     c: {
       skyTop: '#0b3a3d', skyBot: '#7fd6c7', sun: '#fff4d6',
@@ -90,15 +96,18 @@ const DECADES = [
       body: '#f2e7d1', bodyDark: '#b8a68a', chrome: '#8fd8cd',
       text: '#fff6e4', hud: '#ffd9a8'
     },
-    music: { bpm: 132, root: 60, degrees: [0, 3, 5, 6, 7, 10], wave: 'sawtooth',
-      pattern: [0, 2, 4, 2, 3, 4, 2, 0, 0, 2, 4, 5, 4, 2, 0, -1],
-      bass: [0, 3, 4, 3], cutoff: 2600, dur: 0.16, swing: 0, hats: true }
+    music: { bpm: 132, root: 60, padWave: 'sawtooth', leadWave: 'sawtooth',
+      chords: [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]],
+      scale: [0, 2, 4, 5, 7, 9, 10],
+      melody: [4, 4, -1, 5, 4, -1, 2, -1, 3, 3, -1, 4, 3, -1, 0, -1,
+               5, 5, -1, 6, 5, -1, 4, -1, 2, 3, -1, 4, -1, 2, -1, -1],
+      cutoff: 2300, swing: 0.08, hats: true, leadVol: 0.09, padVol: 0.07, bassVol: 0.21 }
   },
   {
     year: 1969,
     station: 'THE MOON SHOT',
-    id: 'Moon Shot Radio. Nineteen sixty-nine. Broadcasting from a very tall ladder.',
-    ad: 'Moon Shot radios. Built to reach further than you can throw them.',
+    id: 'Nineteen sixty-nine. Moon Shot Radio.',
+    ad: 'Moon Shot. Made for the long distance.',
     tag: 'SPACE AGE',
     motif: 'space',
     c: {
@@ -109,15 +118,18 @@ const DECADES = [
       body: '#e6e2d8', bodyDark: '#9a968c', chrome: '#ffb15c',
       text: '#fdf3e2', hud: '#ffc98a'
     },
-    music: { bpm: 108, root: 52, degrees: [0, 2, 4, 7, 9], wave: 'sine',
-      pattern: [0, 2, 4, 2, 4, 3, 2, 3, 0, 4, 2, 4, 3, 2, 1, -1],
-      bass: [0, 2, 4, 2], cutoff: 2200, dur: 0.28, swing: 0, hats: true }
+    music: { bpm: 108, root: 52, padWave: 'triangle', leadWave: 'sine',
+      chords: [[0, 3, 7, 10], [8, 12, 15, 19], [10, 14, 17], [0, 3, 7, 10]],
+      scale: [0, 2, 3, 5, 7, 9, 10],
+      melody: [0, -1, 4, -1, 2, -1, 4, 5, 4, -1, -1, 2, -1, 0, -1, -1,
+               4, -1, 5, 6, -1, 5, 4, -1, 3, -1, 2, 3, -1, 2, -1, -1],
+      cutoff: 2000, swing: 0, hats: true, leadVol: 0.13, padVol: 0.085, bassVol: 0.19 }
   },
   {
     year: 1977,
     station: 'THE NEON LIFT',
-    id: 'Neon Lift, nineteen seventy-seven. Mind the hum.',
-    ad: 'Neon Lift. Sound so bright it hums after you switch it off.',
+    id: 'Nineteen seventy-seven. The Neon Lift.',
+    ad: 'Neon Lift. Low hum, high shine.',
     tag: 'DISCO ERA',
     motif: 'lava',
     c: {
@@ -128,15 +140,18 @@ const DECADES = [
       body: '#c9a86b', bodyDark: '#8a6d3c', chrome: '#ffd166',
       text: '#ffeccd', hud: '#ffd166'
     },
-    music: { bpm: 118, root: 58, degrees: [0, 2, 3, 5, 7, 9, 10], wave: 'square',
-      pattern: [0, 2, 4, 6, 4, 2, 4, 6, 5, 4, 2, 4, 6, 4, 2, 0],
-      bass: [0, 3, 5, 3], cutoff: 2400, dur: 0.18, swing: 0, hats: true }
+    music: { bpm: 118, root: 58, padWave: 'sawtooth', leadWave: 'square',
+      chords: [[0, 3, 7, 10], [8, 12, 15, 19], [10, 14, 17, 21], [7, 11, 14, 17]],
+      scale: [0, 2, 3, 5, 7, 9, 10],
+      melody: [4, -1, 2, 4, -1, 5, -1, 4, 2, -1, 0, -1, 4, -1, 2, -1,
+               5, 5, -1, 4, -1, 2, 4, -1, 3, -1, 2, 0, -1, 2, -1, -1],
+      cutoff: 2100, swing: 0, hats: true, leadVol: 0.075, padVol: 0.065, bassVol: 0.22 }
   },
   {
     year: 1985,
     station: 'THE CASSETTE BOOM',
-    id: 'Cassette Boom. Nineteen eighty-five. Press record.',
-    ad: 'Cassette Boom. Record the charts, keep the tape, lose the pencil.',
+    id: 'Nineteen eighty-five. The Cassette Boom.',
+    ad: 'Cassette Boom. Tape it once, keep it always.',
     tag: 'SYNTHWAVE',
     motif: 'grid',
     c: {
@@ -147,9 +162,12 @@ const DECADES = [
       body: '#d8d0e8', bodyDark: '#8f84a8', chrome: '#22e0ff',
       text: '#e9f6ff', hud: '#7cf7ff'
     },
-    music: { bpm: 128, root: 57, degrees: [0, 2, 3, 7, 10], wave: 'sawtooth',
-      pattern: [0, 1, 2, 3, 4, 3, 2, 1, 0, 2, 3, 4, 3, 2, 1, 0],
-      bass: [0, 0, 3, 5], cutoff: 3000, dur: 0.15, swing: 0, hats: true }
+    music: { bpm: 128, root: 57, padWave: 'sawtooth', leadWave: 'square',
+      chords: [[0, 3, 7, 10], [8, 12, 15, 19], [5, 8, 12, 15], [7, 11, 14, 17]],
+      scale: [0, 2, 3, 5, 7, 9, 10],
+      melody: [4, -1, 2, 4, 6, -1, 4, -1, 2, -1, 4, -1, 5, 4, -1, -1,
+               6, -1, 5, 4, -1, 5, 6, -1, 4, -1, 2, -1, 0, 2, -1, -1],
+      cutoff: 2400, swing: 0, hats: true, leadVol: 0.08, padVol: 0.06, bassVol: 0.22 }
   }
 ];
 
