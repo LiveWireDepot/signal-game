@@ -22,11 +22,11 @@
   </div>
   <script>
     // The build stamp is the load time, so an edited file is never served from
-    // a cache entry left behind by an older copy. The four scripts stay in
-    // order because async=false on a script we add makes it run in turn.
+    // a cache entry left behind by an older copy. The scripts stay in order
+    // because async=false on a script we add makes it run in turn.
     (() => {
       const v = Date.now();
-      ['js/level.js', 'js/audio.js', 'js/art.js', 'js/game.js'].forEach((src) => {
+      ['js/level.js', 'js/music.js', 'js/audio.js', 'js/art.js', 'js/game.js'].forEach((src) => {
         const s = document.createElement('script');
         s.src = src + '?v=' + v;
         s.async = false;
