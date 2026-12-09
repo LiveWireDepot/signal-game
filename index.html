@@ -15,6 +15,7 @@
     <span><b>&larr; &rarr;</b> or <b>A D</b> move</span>
     <span><b>SPACE</b> jump &middot; again in air to tune-hop</span>
     <span>at the mast: <b>SPACE</b> locks a station</span>
+    <span><b>L</b> radio log</span>
     <span><b>R</b> restart broadcast</span>
     <span><b>M</b> mute</span>
     <span><b>V</b> announcer</span>
@@ -25,7 +26,9 @@
     // because async=false on a script we add makes it run in turn.
     (() => {
       const v = Date.now();
-      ['js/level.js', 'js/music.js', 'js/audio.js', 'js/art.js', 'js/game.js'].forEach((src) => {
+      ['js/level.js', 'js/music.js', 'js/audio.js',
+        'js/art.js', 'js/art-objects.js',
+        'js/game.js', 'js/screen.js', 'js/frame.js'].forEach((src) => {
         const s = document.createElement('script');
         s.src = src + '?v=' + v;
         s.async = false;
