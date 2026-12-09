@@ -308,6 +308,13 @@ function makeLevel(index) {
     }
   }
 
+  /* --- safety: a part is never inside a solid tile, or it cannot be taken --- */
+  for (const n of notes) {
+    const col = Math.floor(n.x / TILE);
+    let row = Math.floor(n.y / TILE);
+    while (row > 0 && solid[row] && solid[row][col]) { row--; n.y -= TILE; }
+  }
+
   /* --- exit antenna --- */
   const last = segs[segs.length - 1];
   const goal = { x: (COLS - 3) * TILE - 26, y: last.top * TILE - 150, w: 52, h: 150 };
