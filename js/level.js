@@ -43,6 +43,14 @@ const DECADES = [
     tag: 'JAZZ AGE',
     id: 'Nineteen twenty-five. The Bakelite Hour.',
     ad: 'Bakelite. Warm tone, solid case.',
+    log: [
+      { part: 'resistor', title: 'THE FIRST SIGNAL', short: 'Marconi bridged the Atlantic with a spark, 1901.',
+        text: 'In 1901 Marconi sent a signal from Cornwall to Newfoundland, 3,400 km with no wire. Radio could cross an ocean.' },
+      { part: 'capacitor', title: 'THE TUNED SET', short: 'A coil and a capacitor pick one voice out of the air.',
+        text: 'A coil and a capacitor form a tuned circuit. Turn the dial and the set hears one station, not all of them. Armstrong\u2019s regenerative set made weak signals loud.' },
+      { part: 'tube', title: 'THE TITANIC CALL', short: 'In 1912 the Titanic\u2019s radio brought the Carpathia.',
+        text: 'The Titanic sent distress calls by wireless. The Carpathia heard and came. After that, ships had to keep a radio watch.' }
+    ],
     motif: 'deco',
     c: {
       skyTop: '#17100e', skyBot: '#6d3f24', sun: '#ffd39a',
@@ -52,31 +60,6 @@ const DECADES = [
       body: '#a86f3e', bodyDark: '#6a4224', chrome: '#f5dcb2',
       text: '#f7e2bb', hud: '#ffd79a'
     },
-    music: { bpm: 92, root: 57, padWave: 'triangle', leadWave: 'triangle',
-      scale: [0, 2, 3, 5, 7, 9, 10], cutoff: 2100, swing: 0.14, hats: false,
-      leadVol: 0.13, padVol: 0.085, bassVol: 0.19,
-      sections: [
-        { chords: [[0, 3, 7, 10], [5, 8, 12, 15], [7, 11, 14, 17], [0, 3, 7, 10]],
-          melody: [4, -1, 3, 4, -1, 2, -1, -1, 4, -1, 6, 5, -1, 4, 3, -1,
-                   6, -1, 5, 4, -1, 3, -1, 2, 0, -1, 2, 3, -1, 2, -1, -1,
-                   2, -1, 4, -1, 5, -1, 4, 3, 2, -1, 0, -1, 2, 3, -1, -1,
-                   4, -1, 6, -1, 5, 4, -1, 3, 2, -1, 0, -1, -1, -1, -1, -1] },
-        { chords: [[5, 8, 12, 15], [0, 3, 7, 10], [3, 7, 10, 14], [7, 11, 14, 17]],
-          melody: [5, -1, 6, 5, -1, 3, 4, -1, 5, -1, 7, 6, -1, 5, -1, -1,
-                   4, -1, 3, 4, -1, 2, -1, -1, 0, -1, 2, -1, 3, -1, 4, -1,
-                   3, -1, 4, 5, -1, 6, -1, 5, 4, -1, 3, -1, 2, -1, 0, -1,
-                   2, -1, 3, -1, 4, 3, -1, 2, 0, -1, -1, -1, -1, -1, -1, -1] },
-        { level: 0.86, chords: [[8, 12, 15, 19], [3, 7, 10, 14], [5, 8, 12, 15], [0, 3, 7, 10]],
-          melody: [4, -1, -1, 6, 4, -1, 2, -1, 4, -1, -1, -1, 2, -1, 0, -1,
-                   6, -1, 7, 6, -1, 4, -1, -1, 6, -1, 4, 2, -1, -1, -1, -1,
-                   2, -1, 3, 2, -1, 0, -1, -1, 2, -1, 3, -1, 0, -1, 2, -1,
-                   0, -1, 2, 4, -1, -1, 2, -1, 0, -1, -1, -1, -1, -1, -1, -1] },
-        { chords: [[0, 3, 7, 10], [5, 8, 12, 15], [8, 12, 15, 19], [0, 3, 7, 10]],
-          melody: [4, -1, 2, -1, 4, -1, 6, -1, 4, -1, 2, -1, 0, -1, -1, -1,
-                   2, -1, 3, -1, 2, -1, 0, -1, 3, -1, 2, -1, 0, -1, -1, -1,
-                   4, -1, 6, 4, -1, 2, -1, -1, 4, -1, 6, -1, 4, -1, -1, -1,
-                   6, -1, 4, -1, 2, -1, 4, -1, 0, -1, -1, -1, -1, -1, -1, -1] }
-      ] }
   },
   {
     year: 1940,
@@ -84,6 +67,14 @@ const DECADES = [
     tag: 'NEWSREEL',
     id: 'Nineteen forty. The War Broadcast.',
     ad: 'News on the hour. The band follows.',
+    log: [
+      { part: 'resistor', title: 'NEWS AT SPEED', short: 'Shortwave carried the news across oceans and fronts.',
+        text: 'Shortwave radio bounced off the sky. In war, reports reached home in hours, not weeks. Codes went the other way.' },
+      { part: 'capacitor', title: 'THE SUPERHET', short: 'Armstrong\u2019s 1918 circuit still sits in your phone.',
+        text: 'Armstrong\u2019s superheterodyne changed the frequency of a signal before it amplified it. Every modern receiver still uses the idea.' },
+      { part: 'tube', title: 'FM AND THE FIGHT', short: 'Armstrong showed FM in 1933. RCA fought it.',
+        text: 'Armstrong\u2019s FM gave clear sound with little static. RCA, which backed AM radio, opposed it for years. FM won in the end.' }
+    ],
     motif: 'searchlight',
     c: {
       skyTop: '#123038', skyBot: '#568b74', sun: '#f2fbe4',
@@ -93,31 +84,6 @@ const DECADES = [
       body: '#6b7d55', bodyDark: '#3b4630', chrome: '#e8ecd4',
       text: '#f4fbee', hud: '#c8f7b8'
     },
-    music: { bpm: 104, root: 55, padWave: 'triangle', leadWave: 'square',
-      scale: [0, 2, 4, 5, 7, 9, 11], cutoff: 1500, swing: 0, hats: false,
-      leadVol: 0.085, padVol: 0.09, bassVol: 0.2,
-      sections: [
-        { chords: [[0, 4, 7], [0, 4, 9], [7, 11, 14], [0, 4, 7]],
-          melody: [2, 2, 3, -1, 5, -1, 4, 3, 2, -1, 0, -1, 2, 3, -1, -1,
-                   4, -1, 5, 4, -1, 3, 2, -1, 3, -1, 2, 0, -1, -1, -1, -1,
-                   2, 2, 3, -1, 5, -1, 4, 3, 2, -1, 0, -1, 2, 3, -1, -1,
-                   5, -1, 4, -1, 3, 2, -1, 0, 2, -1, -1, -1, -1, -1, -1, -1] },
-        { chords: [[7, 11, 14], [5, 9, 12], [3, 7, 10], [7, 11, 14]],
-          melody: [4, -1, 6, 5, -1, 4, -1, 2, 3, -1, 4, -1, 5, 4, -1, -1,
-                   6, -1, 7, 6, -1, 5, -1, 4, 3, -1, 2, -1, 0, -1, -1, -1,
-                   3, -1, 4, 5, -1, 6, -1, 5, 4, -1, 2, -1, 0, -1, 2, -1,
-                   4, -1, 2, 0, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1] },
-        { level: 0.86, chords: [[9, 12, 16], [5, 9, 12], [0, 4, 7], [7, 11, 14]],
-          melody: [2, -1, 2, 5, -1, 2, -1, -1, 0, -1, 2, -1, 5, -1, -1, -1,
-                   3, -1, 5, 3, -1, 5, -1, -1, 3, -1, 5, -1, 7, -1, -1, -1,
-                   4, -1, 2, 4, -1, 0, -1, -1, 2, -1, 4, -1, 2, -1, -1, -1,
-                   6, -1, 4, 6, -1, 5, -1, -1, 6, -1, 4, -1, 1, -1, -1, -1] },
-        { chords: [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]],
-          melody: [4, -1, 7, 4, -1, 2, 4, -1, 7, -1, -1, 4, -1, 2, -1, -1,
-                   5, -1, 7, 5, -1, 3, -1, -1, 5, -1, 7, -1, 5, -1, -1, -1,
-                   6, -1, 4, -1, 6, -1, 5, -1, 6, -1, 4, -1, 4, -1, -1, -1,
-                   2, -1, 4, -1, 2, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1] }
-      ] }
   },
   {
     year: 1955,
@@ -125,6 +91,14 @@ const DECADES = [
     tag: 'ROCK & ROLL',
     id: 'Nineteen fifty-five. The Chrome Kitchen.',
     ad: 'Chrome Kitchen. Clean sound, clean lines.',
+    log: [
+      { part: 'resistor', title: 'THE MUSIC BOX', short: 'Sarnoff saw a radio in every home.',
+        text: 'Sarnoff\u2019s 1915 memo described a \u201cradio music box\u201d for the home. By the 1920s, millions of sets were sold.' },
+      { part: 'capacitor', title: 'THE KIT SET', short: 'A coil, a capacitor and a valve made a receiver.',
+        text: 'A coil, a capacitor and a valve made a receiver. Kits and repair shops taught a generation to build and fix radios.' },
+      { part: 'tube', title: 'THE NETWORK', short: 'Sarnoff built NBC in 1926 and sold the airtime.',
+        text: 'Sarnoff rose from wireless operator to head of RCA. NBC, founded in 1926, made radio a national business of sponsored shows.' }
+    ],
     motif: 'checker',
     c: {
       skyTop: '#0b3a3d', skyBot: '#7fd6c7', sun: '#fff4d6',
@@ -134,31 +108,6 @@ const DECADES = [
       body: '#f2e7d1', bodyDark: '#b8a68a', chrome: '#8fd8cd',
       text: '#fff6e4', hud: '#ffd9a8'
     },
-    music: { bpm: 132, root: 60, padWave: 'sawtooth', leadWave: 'sawtooth',
-      scale: [0, 2, 4, 5, 7, 9, 10], cutoff: 2300, swing: 0.08, hats: true,
-      leadVol: 0.09, padVol: 0.07, bassVol: 0.21,
-      sections: [
-        { chords: [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]],
-          melody: [4, 4, -1, 5, 4, -1, 2, -1, 3, 3, -1, 4, 3, -1, 0, -1,
-                   5, 5, -1, 6, 5, -1, 4, -1, 2, 3, -1, 4, -1, 2, -1, -1,
-                   4, 4, -1, 5, 7, -1, 6, -1, 5, -1, 4, 3, 2, -1, 0, -1,
-                   2, 3, -1, 4, 5, -1, 4, -1, 0, -1, -1, -1, -1, -1, -1, -1] },
-        { chords: [[5, 9, 12], [7, 11, 14], [0, 4, 7], [7, 11, 14]],
-          melody: [6, 6, -1, 7, 6, -1, 5, -1, 4, -1, 3, 4, -1, 2, -1, -1,
-                   5, 5, -1, 6, 5, -1, 4, -1, 2, 3, -1, 4, 5, -1, 4, -1,
-                   2, -1, 4, -1, 5, 4, -1, 2, 3, -1, 4, -1, 5, -1, 7, -1,
-                   6, -1, 5, 4, -1, 3, 2, -1, 0, -1, -1, -1, -1, -1, -1, -1] },
-        { level: 0.86, chords: [[9, 12, 16], [5, 9, 12], [0, 4, 7], [7, 11, 14]],
-          melody: [2, -1, 4, 2, 5, -1, -1, -1, 2, -1, 0, -1, 2, -1, -1, -1,
-                   5, -1, 3, 5, -1, 0, -1, -1, 3, -1, 5, -1, 3, -1, -1, -1,
-                   4, -1, 2, 4, -1, 7, -1, -1, 4, -1, 2, -1, 0, -1, -1, -1,
-                   4, -1, 1, -1, 4, -1, 2, -1, 4, -1, 1, -1, 1, -1, -1, -1] },
-        { chords: [[5, 9, 12], [7, 11, 14], [0, 4, 7], [0, 4, 7]],
-          melody: [5, -1, 7, 5, -1, 3, -1, -1, 5, -1, 7, -1, 3, -1, -1, -1,
-                   4, -1, 1, 4, -1, 2, -1, -1, 4, -1, 1, -1, 1, -1, -1, -1,
-                   4, -1, 2, -1, 7, -1, 4, -1, 2, -1, 4, -1, -1, -1, -1, -1,
-                   2, -1, 0, -1, 4, -1, 2, -1, 0, -1, -1, -1, -1, -1, -1, -1] }
-      ] }
   },
   {
     year: 1969,
@@ -166,6 +115,14 @@ const DECADES = [
     id: 'Nineteen sixty-nine. Moon Shot Radio.',
     ad: 'Moon Shot. Made for the long distance.',
     tag: 'SPACE AGE',
+    log: [
+      { part: 'resistor', title: 'INTO THE POCKET', short: 'The transistor radio took music outside, 1954.',
+        text: 'The Regency TR-1, the first transistor radio, went on sale in 1954. Radio left the living room and went to the beach.' },
+      { part: 'capacitor', title: 'THE TRANSISTOR', short: 'Bell Labs made the first transistor in 1947.',
+        text: 'Bardeen, Brattain and Shockley made a switch from germanium and wire. It was small, cool, and did not break like glass.' },
+      { part: 'transistor', title: 'FROM THE MOON', short: 'Apollo 11 sent voice and pictures from the Moon.',
+        text: 'In 1969 Apollo 11 sent voice and slow-scan pictures from the Moon. Radio had left the planet.' }
+    ],
     motif: 'space',
     c: {
       skyTop: '#06061a', skyBot: '#452a45', sun: '#ffdca8',
@@ -175,31 +132,6 @@ const DECADES = [
       body: '#e6e2d8', bodyDark: '#9a968c', chrome: '#ffb15c',
       text: '#fdf3e2', hud: '#ffc98a'
     },
-    music: { bpm: 108, root: 52, padWave: 'triangle', leadWave: 'sine',
-      scale: [0, 2, 3, 5, 7, 9, 10], cutoff: 2000, swing: 0, hats: true,
-      leadVol: 0.13, padVol: 0.085, bassVol: 0.19,
-      sections: [
-        { chords: [[0, 3, 7, 10], [8, 12, 15, 19], [10, 14, 17], [0, 3, 7, 10]],
-          melody: [0, -1, -1, 4, -1, -1, 2, -1, 4, -1, 5, -1, -1, -1, -1, -1,
-                   4, -1, -1, 2, -1, -1, 0, -1, -1, -1, 3, -1, 2, -1, -1, -1,
-                   0, -1, 4, -1, 5, -1, 6, -1, 5, -1, 4, -1, -1, -1, -1, -1,
-                   2, -1, 3, -1, 4, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1] },
-        { chords: [[10, 14, 17], [8, 12, 15, 19], [5, 9, 12, 16], [0, 3, 7, 10]],
-          melody: [5, -1, -1, 6, -1, -1, 5, -1, 4, -1, -1, -1, 2, -1, -1, -1,
-                   7, -1, 6, -1, 5, -1, 4, -1, -1, -1, 3, -1, 2, -1, -1, -1,
-                   0, -1, 2, -1, 4, -1, 5, -1, -1, -1, 6, -1, 5, -1, 4, -1,
-                   2, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1] },
-        { level: 0.86, chords: [[5, 9, 12, 16], [8, 12, 15, 19], [10, 14, 17], [0, 3, 7, 10]],
-          melody: [3, -1, 0, 3, -1, 0, -1, -1, 0, -1, 4, -1, 3, -1, -1, -1,
-                   7, -1, 4, 7, -1, 0, -1, -1, 7, -1, 4, -1, 0, -1, -1, -1,
-                   6, -1, 3, -1, 1, -1, -1, -1, 3, -1, 6, -1, 3, -1, -1, -1,
-                   4, -1, 2, -1, 4, -1, 6, -1, 2, -1, 0, -1, -1, -1, -1, -1] },
-        { chords: [[8, 12, 15, 19], [10, 14, 17], [0, 3, 7, 10], [0, 3, 7, 10]],
-          melody: [4, -1, 2, 4, -1, 2, -1, -1, 4, -1, 2, -1, 0, -1, -1, -1,
-                   6, -1, 3, 6, -1, 1, -1, -1, 6, -1, 3, -1, 1, -1, -1, -1,
-                   2, -1, 4, -1, 0, -1, 2, -1, 4, -1, 2, -1, 0, -1, -1, -1,
-                   0, -1, 2, -1, 4, -1, 3, -1, 2, -1, 0, -1, -1, -1, -1, -1] }
-      ] }
   },
   {
     year: 1977,
@@ -207,6 +139,14 @@ const DECADES = [
     id: 'Nineteen seventy-seven. The Neon Lift.',
     ad: 'Neon Lift. Low hum, high shine.',
     tag: 'DISCO ERA',
+    log: [
+      { part: 'resistor', title: 'FM TAKES OVER', short: 'Free-form FM played whole albums in stereo.',
+        text: 'FM grew through the 1970s. Free-form stations played whole albums, and stereo made the music wider.' },
+      { part: 'capacitor', title: 'THE DIAL GOES DIGITAL', short: 'A chip replaced the dial and the needle.',
+        text: 'Digital tuning chips found the station for you. The glass dial and its moving needle became history.' },
+      { part: 'transistor', title: 'THE CB BOOM', short: 'CB radio let drivers talk to each other.',
+        text: 'In the 1970s CB radio put a transceiver in trucks and cars. Drivers talked on channel 19 to pass the miles.' }
+    ],
     motif: 'lava',
     c: {
       skyTop: '#1a0a24', skyBot: '#5e1a5e', sun: '#ff9ad5',
@@ -216,31 +156,6 @@ const DECADES = [
       body: '#c9a86b', bodyDark: '#8a6d3c', chrome: '#ffd166',
       text: '#ffeccd', hud: '#ffd166'
     },
-    music: { bpm: 118, root: 58, padWave: 'sawtooth', leadWave: 'square',
-      scale: [0, 2, 3, 5, 7, 9, 10], cutoff: 2100, swing: 0, hats: true,
-      leadVol: 0.075, padVol: 0.065, bassVol: 0.22,
-      sections: [
-        { chords: [[0, 3, 7, 10], [8, 12, 15, 19], [10, 14, 17, 21], [7, 11, 14, 17]],
-          melody: [4, -1, 2, 4, -1, 5, -1, 4, 2, -1, 0, -1, 4, -1, 2, -1,
-                   5, 5, -1, 4, -1, 2, 4, -1, 3, -1, 2, 0, -1, 2, -1, -1,
-                   4, -1, 5, 6, -1, 5, 4, -1, 2, -1, 4, -1, 5, -1, 7, -1,
-                   6, -1, 5, -1, 4, 2, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1] },
-        { chords: [[5, 8, 12, 15], [3, 7, 10, 14], [8, 12, 15, 19], [7, 11, 14, 17]],
-          melody: [2, -1, 4, -1, 5, -1, 6, -1, 7, -1, 6, -1, 5, -1, 4, -1,
-                   3, -1, 4, -1, 5, -1, 4, -1, 2, -1, 0, -1, 2, -1, 4, -1,
-                   5, -1, 4, 2, -1, 4, -1, 5, 6, -1, 5, -1, 4, -1, 2, -1,
-                   0, -1, 2, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1] },
-        { level: 0.86, chords: [[5, 8, 12, 15], [10, 14, 17, 21], [8, 12, 15, 19], [7, 11, 14, 17]],
-          melody: [3, -1, 2, 3, -1, 0, -1, -1, 2, -1, 3, -1, 0, -1, -1, -1,
-                   5, -1, 3, 5, -1, 6, -1, -1, 5, -1, 3, -1, 1, -1, -1, -1,
-                   4, -1, 7, 4, -1, 2, -1, -1, 4, -1, 7, -1, 2, -1, -1, -1,
-                   4, -1, 3, -1, 4, -1, 5, -1, 4, -1, 3, -1, 1, -1, -1, -1] },
-        { chords: [[0, 3, 7, 10], [8, 12, 15, 19], [10, 14, 17, 21], [0, 3, 7, 10]],
-          melody: [4, -1, 2, 4, -1, 6, -1, -1, 4, -1, 2, -1, 0, -1, -1, -1,
-                   4, -1, 6, 4, -1, 2, -1, -1, 4, -1, 7, -1, 4, -1, -1, -1,
-                   3, -1, 4, 3, -1, 1, -1, -1, 3, -1, 4, -1, 1, -1, -1, -1,
-                   2, -1, 0, -1, 2, -1, 4, -1, 0, -1, -1, -1, -1, -1, -1, -1] }
-      ] }
   },
   {
     year: 1985,
@@ -248,6 +163,14 @@ const DECADES = [
     id: 'Nineteen eighty-five. The Cassette Boom.',
     ad: 'Cassette Boom. Tape it once, keep it always.',
     tag: 'SYNTHWAVE',
+    log: [
+      { part: 'resistor', title: 'THE COMPACT DISC', short: 'The CD went on sale in 1982.',
+        text: 'The compact disc arrived in 1982. Radio now shared the shelf with tapes and shiny discs.' },
+      { part: 'capacitor', title: 'STEREO ON A BELT', short: 'The Walkman put your own tapes in your ears.',
+        text: 'Sony\u2019s Walkman (1979) made music personal. Radio had to compete with the tape in your pocket.' },
+      { part: 'transistor', title: 'A RADIO IN A PHONE', short: 'The spark of 1901 now fits in a pocket.',
+        text: 'Chip radios put a receiver in every phone. Marconi\u2019s spark became a signal in your pocket.' }
+    ],
     motif: 'grid',
     c: {
       skyTop: '#05030f', skyBot: '#3a0a4a', sun: '#ff4fa0',
@@ -257,31 +180,6 @@ const DECADES = [
       body: '#d8d0e8', bodyDark: '#8f84a8', chrome: '#22e0ff',
       text: '#e9f6ff', hud: '#7cf7ff'
     },
-    music: { bpm: 128, root: 57, padWave: 'sawtooth', leadWave: 'square',
-      scale: [0, 2, 3, 5, 7, 9, 10], cutoff: 2400, swing: 0, hats: true,
-      leadVol: 0.08, padVol: 0.06, bassVol: 0.22,
-      sections: [
-        { chords: [[0, 3, 7, 10], [8, 12, 15, 19], [5, 8, 12, 15], [7, 11, 14, 17]],
-          melody: [4, -1, 2, 4, 6, -1, 4, -1, 2, -1, 4, -1, 5, 4, -1, -1,
-                   6, -1, 5, 4, -1, 5, 6, -1, 4, -1, 2, -1, 0, 2, -1, -1,
-                   4, -1, 2, 4, 6, -1, 7, -1, 6, -1, 5, 4, -1, 2, -1, -1,
-                   5, -1, 6, -1, 7, 6, -1, 4, 2, -1, -1, -1, -1, -1, -1, -1] },
-        { chords: [[3, 7, 10, 14], [10, 14, 17, 21], [8, 12, 15, 19], [7, 11, 14, 17]],
-          melody: [2, -1, 4, -1, 5, -1, 4, 2, 0, -1, 2, -1, 4, -1, 5, -1,
-                   7, -1, 6, 5, -1, 6, -1, 7, 6, -1, 5, -1, 4, -1, 2, -1,
-                   4, -1, 5, 6, -1, 7, -1, 6, 5, -1, 4, -1, 2, -1, 0, -1,
-                   2, -1, 3, -1, 4, -1, 5, -1, 0, -1, -1, -1, -1, -1, -1, -1] },
-        { level: 0.86, chords: [[8, 12, 15, 19], [10, 14, 17, 21], [0, 3, 7, 10], [7, 11, 14, 17]],
-          melody: [4, -1, 2, 4, -1, 7, -1, -1, 4, -1, 2, -1, 0, -1, -1, -1,
-                   6, -1, 5, 6, -1, 3, -1, -1, 6, -1, 7, -1, 3, -1, -1, -1,
-                   4, -1, 2, 4, -1, 0, -1, -1, 4, -1, 6, -1, 2, -1, -1, -1,
-                   4, -1, 3, 4, -1, 1, -1, -1, 4, -1, 3, -1, 1, -1, -1, -1] },
-        { chords: [[5, 8, 12, 15], [7, 11, 14, 17], [0, 3, 7, 10], [0, 3, 7, 10]],
-          melody: [2, -1, 3, 2, -1, 0, -1, -1, 2, -1, 3, -1, 0, -1, -1, -1,
-                   1, -1, 4, 1, -1, 3, -1, -1, 1, -1, 4, -1, 3, -1, -1, -1,
-                   4, -1, 6, 4, -1, 2, -1, -1, 4, -1, 6, -1, 2, -1, -1, -1,
-                   0, -1, 2, -1, 2, -1, 3, -1, 0, -1, -1, -1, -1, -1, -1, -1] }
-      ] }
   }
 ];
 
@@ -344,7 +242,14 @@ function makeLevel(index) {
   const shelves = [];
   const notes = [];
   const hazards = [];
-  const addNote = (x, y) => notes.push({ x, y, ph: rnd() * TAU, got: false });
+  /* valves up to the 1950s, transistors from the 1960s on */
+  const kinds = index >= 3
+    ? ['resistor', 'capacitor', 'transistor']
+    : ['resistor', 'capacitor', 'tube'];
+  let kindNo = 0;
+  const addNote = (x, y) => notes.push({
+    x, y, ph: rnd() * TAU, got: false, kind: kinds[kindNo++ % kinds.length]
+  });
 
   for (let i = 0; i < segs.length; i++) {
     const s = segs[i];
