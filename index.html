@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGNAL — a radio platformer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23200f09'/><rect x='6' y='10' width='20' height='15' rx='3' fill='%23a86f3e'/><circle cx='19' cy='17' r='3' fill='%23ffdd95'/><rect x='9' y='14' width='6' height='7' rx='1.5' fill='%23573a20'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="frame">
+    <canvas id="game" width="960" height="540"></canvas>
+  </div>
+  <div id="bar">
+    <span><b>&larr; &rarr;</b> or <b>A D</b> move</span>
+    <span><b>SPACE</b> jump &middot; again in air to tune-hop</span>
+    <span>at the mast: <b>SPACE</b> locks a station</span>
+    <span><b>R</b> restart broadcast</span>
+    <span><b>M</b> mute</span>
+  </div>
+  <script>
+    // The build stamp is the load time, so an edited file is never served from
+    // a cache entry left behind by an older copy. The four scripts stay in
+    // order because async=false on a script we add makes it run in turn.
+    (() => {
+      const v = Date.now();
+      ['js/level.js', 'js/audio.js', 'js/art.js', 'js/game.js'].forEach((src) => {
+        const s = document.createElement('script');
+        s.src = src + '?v=' + v;
+        s.async = false;
+        document.body.appendChild(s);
+      });
+    })();
+  </script>
+</body>
+</html>
