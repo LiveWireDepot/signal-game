@@ -250,9 +250,10 @@ const Sound = (() => {
   }
 
   /* --- music --------------------------------------------------
-     A bar is sixteen steps. Each decade has two four-bar sections, so the
-     form runs eight bars (A A A A B B B B) before it repeats. The chord
-     changes once a bar and the pad holds it.
+     A bar is sixteen steps and a section is four bars. Each decade has four
+     sections, so the form runs sixteen bars (A B C D) before it repeats:
+     statement, answer, bridge, homecoming. The chord changes once a bar and
+     the pad holds it.
      ------------------------------------------------------------ */
   function osc(type, freq, detune) {
     const o = actx.createOscillator();
@@ -270,9 +271,9 @@ const Sound = (() => {
   }
 
   /* sustained chord for one bar, two detuned voices per note */
-  function pad(chord, at, dur) {
+  function pad(chord, at, dur, gain) {
     const m = cfg;
-    const level = m.padVol || 0.08;
+    const level = (m.padVol || 0.08) * (gain || 1);
     const out = actx.createGain();
     out.gain.setValueAtTime(0.0001, at);
     out.gain.linearRampToValueAtTime(level, at + 0.2);
@@ -378,14 +379,14 @@ const Sound = (() => {
     const BAR = 16;
     const bar = Math.floor(s / BAR);
     const secs = m.sections;
-    /* eight-bar form: four bars of the first section, four of the second */
+    /* sixteen-bar form: four bars per section, in order, then back to A */
     const sec = secs[Math.floor(bar / 4) % secs.length];
     const chord = sec.chords[bar % 4];
     const pos = s % BAR;
     const stepDur = 60 / m.bpm / 4;
     const jitter = (Math.random() - 0.5) * 0.012;
 
-    if (pos === 0) pad(chord, at, stepDur * BAR * 1.04);
+    if (pos === 0) pad(chord, at, stepDur * BAR * 1.04, sec.level);
 
     const mel = sec.melody;
     const deg = mel[s % mel.length];
@@ -408,8 +409,13 @@ const Sound = (() => {
       if (pos === 0) kickAt(at, 0.34);
       if (pos === 8) noiseAt(at, 0.14, 0.042, 1900, 0.8);
       if (m.hats && pos % 2 === 1) noiseAt(at + jitter, 0.045, 0.024 * (0.7 + Math.random() * 0.6), 8200, 1.6);
-      /* a small fill closes the eight-bar form */
-      if (bar % 8 === 7 && pos >= 8 && pos % 2 === 0) noiseAt(at + jitter, 0.06, 0.018, 5200, 1.2);
+      /* a small fill turns the form at eight bars, a bigger one closes it */
+      const lastBar = bar % 16 === 15;
+      if (!lastBar && bar % 8 === 7 && pos >= 8 && pos % 2 === 0) noiseAt(at + jitter, 0.06, 0.016, 5200, 1.2);
+      if (lastBar) {
+        if (pos >= 8 && pos % 2 === 0) noiseAt(at + jitter, 0.07, 0.028, 4200, 1.1);
+        if (pos % 4 === 2) noiseAt(at + jitter, 0.09, 0.024, 2600, 1.0);
+      }
     }
   }
 
