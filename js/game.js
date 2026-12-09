@@ -75,6 +75,8 @@
     cam.x = clamp(player.x - VIEW_W / 2, 0, Math.max(0, L.widthPx - VIEW_W));
     cam.y = clamp(player.y - VIEW_H * 0.6, 0, Math.max(0, L.heightPx - VIEW_H));
     Sound.startMusic(i);
+    Sound.setProximity(1);
+    Sound.announce(L.d.id, 0.82 + i * 0.04);
   }
 
   function startRun() {
@@ -106,6 +108,11 @@
     keys.add(e.code);
 
     if (e.code === 'KeyM') { Sound.toggleMute(); return; }
+    if (e.code === 'KeyV') {
+      toast = Sound.toggleVoice() ? 'ANNOUNCER ON' : 'ANNOUNCER OFF';
+      toastT = 1.2;
+      return;
+    }
 
     if (state === 'title') {
       if (JUMP_KEYS.indexOf(e.code) !== -1 || e.code === 'Enter') startRun();
@@ -304,6 +311,7 @@
     totalSignals += collected;
     burst(L.goal.x + L.goal.w / 2, L.goal.y + 18, L.d.c.accent, 34, 240);
     Sound.sfx('clear');
+    Sound.announce(L.d.ad, 1.06);
   }
 
   /* --- physics ------------------------------------------------ */
@@ -535,6 +543,78 @@
     ctx.restore();
   }
 
+  /* the radio set on the level: the music comes out of this box */
+  function drawSet(s, cam, t, c) {
+    const x = s.x - cam.x;
+    const y = s.y - cam.y;
+    if (x < -140 || x > VIEW_W + 140) return;
+
+    ctx.save();
+    ctx.translate(x, y);
+
+    const halo = ctx.createRadialGradient(0, -20, 2, 0, -20, 74);
+    halo.addColorStop(0, hexA(c.note, 0.15));
+    halo.addColorStop(1, hexA(c.accent, 0));
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(0, -20, 74, 0, TAU);
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.beginPath();
+    ctx.ellipse(0, 1, 27, 6, 0, 0, TAU);
+    ctx.fill();
+
+    const w = 46;
+    const h = 34;
+    const grad = ctx.createLinearGradient(0, -h, 0, 0);
+    grad.addColorStop(0, c.body);
+    grad.addColorStop(1, c.bodyDark);
+    ctx.fillStyle = grad;
+    rr(ctx, -w / 2, -h, w, h, 5);
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(255,255,255,0.16)';
+    rr(ctx, -w / 2 + 3, -h + 2, w - 6, 3, 2);
+    ctx.fill();
+
+    // speaker grille with a cone that moves with the music
+    ctx.fillStyle = 'rgba(0,0,0,0.4)';
+    rr(ctx, -w / 2 + 5, -h + 6, 23, 23, 3);
+    ctx.fill();
+    const pulse = 0.5 + 0.5 * Math.sin(t * 6.2);
+    ctx.strokeStyle = hexA(c.chrome, 0.3 + 0.35 * pulse);
+    ctx.lineWidth = 1.2;
+    for (let i = 1; i <= 3; i++) {
+      ctx.beginPath();
+      ctx.arc(-w / 2 + 16, -h + 17, 2.5 + i * 3 + pulse * 2, 0, TAU);
+      ctx.stroke();
+    }
+
+    // dial window
+    ctx.fillStyle = hexA(c.note, 0.85);
+    rr(ctx, 5, -h + 8, 14, 9, 2);
+    ctx.fill();
+    ctx.fillStyle = hexA(c.accent, 0.55);
+    ctx.fillRect(7, -h + 12, 10, 1);
+
+    // knobs
+    ctx.fillStyle = hexA(c.chrome, 0.8);
+    ctx.beginPath();
+    ctx.arc(9, -h + 26, 3, 0, TAU);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(17, -h + 26, 3, 0, TAU);
+    ctx.fill();
+
+    // feet
+    ctx.fillStyle = c.bodyDark;
+    ctx.fillRect(-w / 2 + 5, -2, 6, 4);
+    ctx.fillRect(w / 2 - 11, -2, 6, 4);
+
+    ctx.restore();
+  }
+
   function drawHud() {
     const c = L.d.c;
 
@@ -611,7 +691,7 @@
     const c = L.d.c;
     ctx.save();
     ctx.globalAlpha = a;
-    const p = panel(540, 350, c.accent);
+    const p = panel(540, 384, c.accent);
 
     ctx.textAlign = 'center';
     ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
@@ -648,10 +728,14 @@
       VIEW_W / 2, p.y + 282
     );
 
+    ctx.font = 'italic 14px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = hexA(c.text, 0.7);
+    ctx.fillText(L.d.ad, VIEW_W / 2, p.y + 306);
+
     const pulse = 0.4 + 0.6 * Math.abs(Math.sin(time * 2.2));
     ctx.font = '13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillStyle = hexA(c.text, pulse * 0.9);
-    spacedCenter('PRESS SPACE', VIEW_W / 2, p.y + 316, 3);
+    spacedCenter('PRESS SPACE', VIEW_W / 2, p.y + 348, 3);
     ctx.restore();
   }
 
@@ -835,6 +919,7 @@
     Art.bg(ctx, sc, view, time);
     Art.ground(ctx, sc, view, time);
     for (const sh of sc.shelves) Art.shelf(ctx, sh, view, sc.d.c);
+    if (sc.set) drawSet(sc.set, view, time, sc.d.c);
     Art.goal(ctx, sc, view, time, state !== 'title' && (nearGoal || state === 'clear'), sc.d.c);
     for (const h of sc.hazards) Art.hazard(ctx, h, view, time, sc.d.c);
     for (const n of sc.notes) if (!n.got) Art.note(ctx, n, view, time, sc.d.c);
@@ -885,6 +970,13 @@
     time += dt;
 
     Sound.tick();
+
+    if (state === 'play' && player && L.set) {
+      const dx = player.x + player.w / 2 - L.set.x;
+      const dy = player.y + player.h / 2 - L.set.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      Sound.setProximity(1 - (dist - 120) / 900);
+    }
 
     if (state === 'play') {
       acc += dt;
