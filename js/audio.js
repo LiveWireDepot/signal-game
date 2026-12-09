@@ -207,7 +207,7 @@ const Sound = (() => {
     o.stop(t + dur + 0.04);
   }
 
-  function sfx(name) {
+  function sfx(name, kind) {
     if (!ensure() || muted) return;
     const t = actx.currentTime;
     switch (name) {
@@ -225,6 +225,13 @@ const Sound = (() => {
         blip(1046, 0.1, 'triangle', 0.1);
         setTimeout(() => blip(1568, 0.16, 'triangle', 0.07), 60);
         break;
+      case 'part': {
+        /* a small click and a chime: each part has its own pitch */
+        const f = kind === 'transistor' ? 1174 : kind === 'tube' ? 784 : kind === 'capacitor' ? 1046 : 988;
+        blip(f, 0.09, 'triangle', 0.09);
+        setTimeout(() => blip(f * 1.5, 0.15, 'triangle', 0.05), 55);
+        break;
+      }
       case 'hurt':
         blip(190, 0.3, 'sawtooth', 0.13, 55);
         noiseAt(t, 0.24, 0.1, 500, 0.7, master);
