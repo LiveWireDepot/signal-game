@@ -13,6 +13,8 @@ const Sound = (() => {
   let analyserData = null;
   let steps = 0;
   let muted = false;
+  let voiceOn = true;
+  let musicFilter = null;
 
   let cfg = null;
   let step = 0;
@@ -46,7 +48,15 @@ const Sound = (() => {
 
     musicBus = actx.createGain();
     musicBus.gain.value = 0.86;
-    musicBus.connect(master);
+
+    // the music comes out of a radio set in the level, so it can go thin
+    // and quiet when the player walks away from it
+    musicFilter = actx.createBiquadFilter();
+    musicFilter.type = 'lowpass';
+    musicFilter.frequency.value = 18000;
+    musicFilter.Q.value = 0.6;
+    musicBus.connect(musicFilter);
+    musicFilter.connect(master);
 
     // slow tape wow on the music bus
     const wow = actx.createOscillator();
@@ -260,7 +270,41 @@ const Sound = (() => {
   function toggleMute() {
     muted = !muted;
     if (master) master.gain.value = muted ? 0 : 0.8;
+    if (muted && window.speechSynthesis) window.speechSynthesis.cancel();
     return muted;
+  }
+
+  /* how close the player is to the radio set: 1 = next to it, 0 = far */
+  function setProximity(v) {
+    if (!actx || !musicFilter || !musicBus) return;
+    const k = Math.max(0, Math.min(1, v));
+    const f = 420 + 15600 * Math.pow(k, 1.7);
+    const g = 0.3 + 0.7 * k;
+    const t = actx.currentTime;
+    musicFilter.frequency.setTargetAtTime(f, t, 0.12);
+    musicBus.gain.setTargetAtTime(0.86 * g, t, 0.12);
+  }
+
+  /* station announcer: the browser speaks the line in a radio voice */
+  function announce(text, pitch) {
+    if (muted || !voiceOn || !text) return;
+    const S = window.speechSynthesis;
+    if (!S) return;
+    try {
+      S.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.94;
+      u.pitch = pitch || 0.9;
+      u.volume = 0.9;
+      S.speak(u);
+    } catch (e) { /* no voice on this browser */ }
+  }
+
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    if (!voiceOn && window.speechSynthesis) window.speechSynthesis.cancel();
+    return voiceOn;
   }
 
   function rms() {
@@ -277,12 +321,15 @@ const Sound = (() => {
       sequenced: steps,
       music: !!cfg,
       muted,
+      voice: voiceOn,
       rms: rms()
     };
   }
 
   return {
     unlock, sfx, startMusic, stopMusic, tick, toggleMute, rms, debug,
-    isMuted: () => muted
+    setProximity, announce, toggleVoice,
+    isMuted: () => muted,
+    isVoiceOn: () => voiceOn
   };
 })();
