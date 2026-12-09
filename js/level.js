@@ -41,6 +41,8 @@ const DECADES = [
     year: 1925,
     station: 'THE BAKELITE HOUR',
     tag: 'JAZZ AGE',
+    id: 'This is the Bakelite Hour. Nineteen twenty-five. Jazz, and nothing but.',
+    ad: 'Bakelite radios. Warm as a kitchen, loud as a parade.',
     motif: 'deco',
     c: {
       skyTop: '#17100e', skyBot: '#6d3f24', sun: '#ffd39a',
@@ -58,6 +60,8 @@ const DECADES = [
     year: 1940,
     station: 'THE WAR BROADCAST',
     tag: 'NEWSREEL',
+    id: 'You are listening to the War Broadcast. Nineteen forty. News first, then the band.',
+    ad: 'Keep your set warm. News on the hour, dance band after.',
     motif: 'searchlight',
     c: {
       skyTop: '#123038', skyBot: '#568b74', sun: '#f2fbe4',
@@ -75,6 +79,8 @@ const DECADES = [
     year: 1955,
     station: 'THE CHROME KITCHEN',
     tag: 'ROCK & ROLL',
+    id: 'The Chrome Kitchen is on the air. Nineteen fifty-five. Turn it up.',
+    ad: 'Chrome Kitchen appliances. Shine so bright you need a second set of eyes.',
     motif: 'checker',
     c: {
       skyTop: '#0b3a3d', skyBot: '#7fd6c7', sun: '#fff4d6',
@@ -91,6 +97,8 @@ const DECADES = [
   {
     year: 1969,
     station: 'THE MOON SHOT',
+    id: 'Moon Shot Radio. Nineteen sixty-nine. Broadcasting from a very tall ladder.',
+    ad: 'Moon Shot radios. Built to reach further than you can throw them.',
     tag: 'SPACE AGE',
     motif: 'space',
     c: {
@@ -108,6 +116,8 @@ const DECADES = [
   {
     year: 1977,
     station: 'THE NEON LIFT',
+    id: 'Neon Lift, nineteen seventy-seven. Mind the hum.',
+    ad: 'Neon Lift. Sound so bright it hums after you switch it off.',
     tag: 'DISCO ERA',
     motif: 'lava',
     c: {
@@ -125,6 +135,8 @@ const DECADES = [
   {
     year: 1985,
     station: 'THE CASSETTE BOOM',
+    id: 'Cassette Boom. Nineteen eighty-five. Press record.',
+    ad: 'Cassette Boom. Record the charts, keep the tape, lose the pencil.',
     tag: 'SYNTHWAVE',
     motif: 'grid',
     c: {
@@ -288,6 +300,7 @@ function makeLevel(index) {
     farBars, midBars, stars,
     widthPx: COLS * TILE,
     heightPx: ROWS * TILE,
-    spawn: { x: 2 * TILE + 7, y: BASE * TILE - 32 }
+    spawn: { x: 2 * TILE + 7, y: BASE * TILE - 32 },
+    set: { x: 1.2 * TILE, y: BASE * TILE }
   };
 }
