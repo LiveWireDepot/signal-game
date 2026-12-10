@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SIGNAL — a radio platformer</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23200f09'/><rect x='6' y='10' width='20' height='15' rx='3' fill='%23a86f3e'/><circle cx='19' cy='17' r='3' fill='%23ffdd95'/><rect x='9' y='14' width='6' height='7' rx='1.5' fill='%23573a20'/></svg>">
 <link rel="stylesheet" href="style.css">
@@ -10,6 +10,16 @@
 <body>
   <div id="frame">
     <canvas id="game" width="960" height="540"></canvas>
+    <div id="touch">
+      <div class="tgroup">
+        <button class="tbtn" data-move="ArrowLeft" aria-label="Move left">&#9664;</button>
+        <button class="tbtn" data-move="ArrowRight" aria-label="Move right">&#9654;</button>
+      </div>
+      <div class="tgroup">
+        <button class="tbtn small" data-act="log" aria-label="Radio log">LOG</button>
+        <button class="tbtn jump" data-act="jump" aria-label="Jump">JUMP</button>
+      </div>
+    </div>
   </div>
   <div id="bar">
     <span><b>&larr; &rarr;</b> or <b>A D</b> move</span>
@@ -19,6 +29,7 @@
     <span><b>R</b> restart broadcast</span>
     <span><b>M</b> mute</span>
     <span><b>V</b> announcer</span>
+    <span>on a phone: <b>turn it sideways</b></span>
   </div>
   <script>
     // The build stamp is the load time, so an edited file is never served from
