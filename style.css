@@ -96,24 +96,6 @@ canvas#game {
   color: #fff6e0;
 }
 
-@media (pointer: coarse) {
-  #touch { display: flex; }
-  canvas#game { cursor: default; }
-}
-
-@media (pointer: coarse) and (orientation: portrait) {
-  #touch::before {
-    content: "TURN YOUR PHONE SIDEWAYS";
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    font: 600 9px ui-monospace, Menlo, Consolas, monospace;
-    letter-spacing: .16em;
-    color: rgba(255, 215, 160, .6);
-  }
-}
-
 #bar {
   display: flex;
   flex-wrap: wrap;
@@ -129,4 +111,36 @@ canvas#game {
 
 @media (max-width: 640px) {
   #bar { font-size: 9px; gap: 6px 14px; }
+}
+
+/* --- a phone or tablet holds the game and the thumbs -------- */
+@media (pointer: coarse) {
+  #touch { display: flex; }
+  #bar { display: none; }
+  body { padding: 6px; gap: 0; }
+  canvas#game {
+    cursor: default;
+    width: min(96vw, calc((100vh - 30px) * 16 / 9));
+    width: min(96vw, calc((100dvh - 30px) * 16 / 9));
+  }
+}
+
+@media (pointer: coarse) and (max-height: 520px) {
+  #touch { padding: 0 8px 8px; }
+  #touch .tbtn { width: 56px; height: 56px; }
+  #touch .tbtn.jump { width: 76px; height: 76px; }
+  #touch .tbtn.small { width: 46px; height: 46px; }
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+  #touch::before {
+    content: "TURN YOUR PHONE SIDEWAYS";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font: 600 9px ui-monospace, Menlo, Consolas, monospace;
+    letter-spacing: .16em;
+    color: rgba(255, 215, 160, .6);
+  }
 }
