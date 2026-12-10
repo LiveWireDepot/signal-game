@@ -53,6 +53,32 @@ let captionT = 0;
 let logOpen = false;
 let seenLog = new Set();
 
+/* --- the score to beat -------------------------------------- */
+/* saved in the browser, so the record survives a reload */
+const BEST_KEY = 'signal-best-v1';
+let best = readBest();
+let newDecadeBest = false;
+let newTotalBest = false;
+
+function readBest() {
+  try {
+    const raw = localStorage.getItem(BEST_KEY);
+    const o = raw ? JSON.parse(raw) : null;
+    if (o && typeof o.total === 'number' && o.decades && typeof o.decades === 'object') {
+      return { total: o.total, decades: o.decades };
+    }
+  } catch (e) { /* private mode: keep the record in memory only */ }
+  return { total: 0, decades: {} };
+}
+
+function writeBest() {
+  try { localStorage.setItem(BEST_KEY, JSON.stringify(best)); } catch (e) {}
+}
+
+function decadeBest(year) {
+  return best.decades[String(year)] || 0;
+}
+
 const titleLevel = makeLevel(0);
 
 const keys = new Set();
@@ -94,6 +120,8 @@ function startRun() {
   state = 'play';
   clearT = 0;
   totalSignals = 0;
+  newTotalBest = false;
+  newDecadeBest = false;
   loadLevel(0);
 }
 
@@ -101,6 +129,8 @@ function nextLevel() {
   if (levelIndex >= DECADES.length - 1) {
     state = 'win';
     clearT = 0;
+    newTotalBest = totalSignals > best.total;
+    if (newTotalBest) { best.total = totalSignals; writeBest(); }
     Sound.stopMusic();
     Sound.sfx('win');
     return;
@@ -132,49 +162,103 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'Escape' && logOpen) { logOpen = false; return; }
   if (logOpen) return;
 
-  if (state === 'title') {
-    if (JUMP_KEYS.indexOf(e.code) !== -1 || e.code === 'Enter') startRun();
+  if (e.code === 'Enter' || JUMP_KEYS.indexOf(e.code) !== -1) {
+    jumpPressed();
     return;
   }
-  if (state === 'play') {
-    if (JUMP_KEYS.indexOf(e.code) !== -1 && player) {
-      if (nearGoal) tryLock();
-      else player.jumpBuffer = 0.14;
-    }
-    if (e.code === 'KeyR') loadLevel(levelIndex);
-    return;
-  }
-  if (state === 'clear') {
-    if ((JUMP_KEYS.indexOf(e.code) !== -1 || e.code === 'Enter') && clearT > 0.45) nextLevel();
-    return;
-  }
-  if (state === 'win') {
-    if ((JUMP_KEYS.indexOf(e.code) !== -1 || e.code === 'Enter') && clearT > 0.6) {
-      state = 'title';
-      clearT = 0;
-    }
-  }
+  if (e.code === 'KeyR' && state === 'play' && !logOpen) loadLevel(levelIndex);
 });
 
 window.addEventListener('keyup', (e) => {
   keys.delete(e.code);
-  if (JUMP_KEYS.indexOf(e.code) !== -1 && state === 'play' && player && player.vy < -170) {
-    player.vy = -170;
-  }
+  if (JUMP_KEYS.indexOf(e.code) !== -1) jumpReleased();
 });
 
-window.addEventListener('blur', () => keys.clear());
+window.addEventListener('blur', () => { keys.clear(); releaseTouch(); });
 
 canvas.addEventListener('pointerdown', () => {
   Sound.unlock();
   if (state === 'title') startRun();
 });
 
+/* --- one jump path for the keys and the thumb buttons ------- */
+function jumpPressed() {
+  if (logOpen) return;
+  if (state === 'title') { startRun(); return; }
+  if (state === 'play' && player) {
+    if (nearGoal) tryLock();
+    else player.jumpBuffer = 0.14;
+    return;
+  }
+  if (state === 'clear') {
+    if (clearT > 0.45) nextLevel();
+    return;
+  }
+  if (state === 'win' && clearT > 0.6) {
+    state = 'title';
+    clearT = 0;
+  }
+}
+
+function jumpReleased() {
+  if (state === 'play' && player && player.vy < -170) player.vy = -170;
+}
+
+/* --- thumb buttons ------------------------------------------ */
+const touchEl = document.getElementById('touch');
+const touchHeld = new Set();
+
+function touchStart(btn) {
+  const move = btn.dataset.move;
+  if (move) {
+    keys.add(move);
+    btn.classList.add('on');
+    touchHeld.add(btn);
+    return;
+  }
+  if (btn.dataset.act === 'jump') {
+    jumpPressed();
+    btn.classList.add('on');
+    touchHeld.add(btn);
+  } else if (btn.dataset.act === 'log' && state === 'play') {
+    logOpen = !logOpen;
+    keys.clear();
+    releaseTouch();
+    btn.classList.remove('on');
+  }
+}
+
+/* a lifted thumb always lets go, even when the finger slides away */
+function releaseTouch() {
+  for (const b of touchHeld) {
+    b.classList.remove('on');
+    if (b.dataset.move) keys.delete(b.dataset.move);
+    if (b.dataset.act === 'jump') jumpReleased();
+  }
+  touchHeld.clear();
+}
+
+if (touchEl) {
+  const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  if (coarse || navigator.maxTouchPoints > 0) touchEl.classList.add('show');
+
+  touchEl.addEventListener('pointerdown', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    e.preventDefault();
+    Sound.unlock();
+    touchStart(btn);
+  });
+  window.addEventListener('pointerup', releaseTouch);
+  window.addEventListener('pointercancel', releaseTouch);
+  window.addEventListener('pointerleave', releaseTouch);
+}
+
 /* --- particles ---------------------------------------------- */
 function dust(x, y, n) {
   for (let i = 0; i < n; i++) {
     particles.push({
-      x, y: y - 2, vx: (Math.random() - 0.5) * 90, vy: -Math.random() * 50,
+      x: x, y: y - 2, vx: (Math.random() - 0.5) * 90, vy: -Math.random() * 50,
       life: 0.3 + Math.random() * 0.3, max: 0.6, size: 3 + Math.random() * 4,
       color: '#ffffff', kind: 'dust', grav: 140
     });
@@ -186,9 +270,9 @@ function burst(x, y, color, n, speed) {
     const a = Math.random() * TAU;
     const s = Math.random() * speed;
     particles.push({
-      x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 40,
+      x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 40,
       life: 0.35 + Math.random() * 0.55, max: 0.9, size: 2 + Math.random() * 3,
-      color, kind: 'spark', grav: 420
+      color: color, kind: 'spark', grav: 420
     });
   }
 }
@@ -327,6 +411,9 @@ function completeLevel() {
   state = 'clear';
   clearT = 0;
   totalSignals += collected;
+  const year = String(L.d.year);
+  newDecadeBest = collected > (best.decades[year] || 0);
+  if (newDecadeBest) { best.decades[year] = collected; writeBest(); }
   burst(L.goal.x + L.goal.w / 2, L.goal.y + 18, L.d.c.accent, 34, 240);
   Sound.sfx('clear');
   Sound.announce(L.d.ad, 1.06);
