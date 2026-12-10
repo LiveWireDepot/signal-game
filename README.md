@@ -20,6 +20,9 @@ so the game is a few text files and nothing else.
 | `R` | Restart the broadcast |
 | `M` | Mute |
 
+On a phone, turn the screen sideways. Four buttons appear: left, right, LOG and
+JUMP. JUMP also starts the game and moves on between broadcasts.
+
 Walk to the antenna at the end of each broadcast. Then tune the mast: a needle
 sweeps across the dial and a station band sits somewhere on it. Press `Space`
 when the needle is inside the band. Lock three stations to clear the decade.
@@ -33,6 +36,11 @@ A part also tells a small piece of radio history. The first time you take one,
 the note appears at the top left for a few seconds and the game keeps running.
 Press `L` to open the Radio Log and read all three notes for the broadcast. The
 game pauses while the log is open. Press `L` or `Escape` to close it.
+
+The game keeps a score to beat. Each broadcast shows its best parts count at the
+top right. The clear card says when you beat it. The title screen shows your best
+whole run, and the closing card says if the new run beat it. The record stays in
+the browser, so it survives a reload.
 
 ## Run it yourself
 
