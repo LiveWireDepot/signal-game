@@ -144,6 +144,12 @@ function drawTitle() {
   ctx.fillStyle = 'rgba(255,217,160,0.4)';
   spacedCenter('1925 \u00B7 1940 \u00B7 1955 \u00B7 1969 \u00B7 1977 \u00B7 1985', VIEW_W / 2, 508, 2);
 
+  if (best.total > 0) {
+    ctx.font = '600 13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillStyle = 'rgba(255,207,135,0.85)';
+    spacedCenter('BEST RUN  ' + best.total + '  PARTS', VIEW_W / 2, 424, 2);
+  }
+
   ctx.fillStyle = 'rgba(255,217,160,0.32)';
   spacedCenter('\u2190 \u2192  MOVE     SPACE  JUMP     SPACE AGAIN  TUNE-HOP', VIEW_W / 2, 62, 1);
   ctx.restore();
@@ -272,6 +278,10 @@ function drawHud() {
     ctx.font = '9px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillStyle = hexA(c.text, 0.36);
     ctx.fillText('R ' + parts.resistor + '  \u00B7  C ' + parts.capacitor + '  \u00B7  ' + third, VIEW_W - 28, 62);
+
+    const rec = decadeBest(L.d.year);
+    ctx.fillStyle = hexA(c.text, 0.3);
+    ctx.fillText('BEST ' + rec, VIEW_W - 28, 76);
   }
 
   ctx.fillStyle = hexA(c.text, 0.34);
@@ -325,7 +335,7 @@ function panel(w, h, accent) {
   ctx.lineWidth = 1;
   rr(ctx, x + 7, y + 7, w - 14, h - 14, 9);
   ctx.stroke();
-  return { x, y };
+  return { x: x, y: y };
 }
 
 function drawClear() {
@@ -366,10 +376,19 @@ function drawClear() {
     VIEW_W / 2, p.y + 198
   );
 
+  ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
+  if (newDecadeBest) {
+    ctx.fillStyle = c.accent;
+    spacedCenter('NEW BEST FOR THIS DECADE', VIEW_W / 2, p.y + 220, 2);
+  } else {
+    ctx.fillStyle = hexA(c.text, 0.5);
+    spacedCenter('BEST HERE  ' + decadeBest(L.d.year) + ' PARTS', VIEW_W / 2, p.y + 220, 2);
+  }
+
   /* the history card: three pieces of the story for this decade */
   ctx.textAlign = 'left';
   (L.d.log || []).forEach((e, i) => {
-    const y = p.y + 228 + i * 22;
+    const y = p.y + 246 + i * 22;
     ctx.font = '600 10px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillStyle = hexA(c.accent, 0.85);
     ctx.fillText(String(i + 1).padStart(2, '0'), p.x + 34, y);
@@ -381,12 +400,12 @@ function drawClear() {
   ctx.textAlign = 'center';
   ctx.font = 'italic 13px Georgia, "Times New Roman", serif';
   ctx.fillStyle = hexA(c.text, 0.62);
-  ctx.fillText(L.d.ad, VIEW_W / 2, p.y + 308);
+  ctx.fillText(L.d.ad, VIEW_W / 2, p.y + 324);
 
   const pulse = 0.4 + 0.6 * Math.abs(Math.sin(time * 2.2));
   ctx.font = '12px ui-monospace, Menlo, Consolas, monospace';
   ctx.fillStyle = hexA(c.text, pulse * 0.9);
-  spacedCenter('PRESS SPACE  \u00B7  L  RADIO LOG', VIEW_W / 2, p.y + 366, 2);
+  spacedCenter('PRESS SPACE  \u00B7  L  RADIO LOG', VIEW_W / 2, p.y + 386, 2);
   ctx.restore();
 }
 
@@ -417,6 +436,15 @@ function drawWin() {
   ctx.font = '600 26px ui-monospace, Menlo, Consolas, monospace';
   ctx.fillStyle = '#ffd79a';
   ctx.fillText(totalSignals + ' radio parts fitted', VIEW_W / 2, p.y + 220);
+
+  ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
+  if (newTotalBest) {
+    ctx.fillStyle = '#ffe8c0';
+    spacedCenter('NEW BEST RUN  \u00B7  ' + best.total + ' PARTS', VIEW_W / 2, p.y + 246, 2);
+  } else {
+    ctx.fillStyle = 'rgba(255,217,160,0.6)';
+    spacedCenter('BEST RUN  ' + best.total + ' PARTS', VIEW_W / 2, p.y + 246, 2);
+  }
 
   const pulse = 0.4 + 0.6 * Math.abs(Math.sin(time * 2.2));
   ctx.font = '13px ui-monospace, Menlo, Consolas, monospace';
